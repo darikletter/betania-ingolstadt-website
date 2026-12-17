@@ -14,6 +14,7 @@ import { TailwindIndicator } from '@/components/ui/breakpoint-indicator';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
+import { setRequestLocale } from 'next-intl/server';
 
 const fontSans = FontSans({
   subsets: ['latin'],
@@ -75,6 +76,10 @@ export default async function RootLayout({
   if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
+
+  // Enable static rendering for everything rendered inside this layout
+  // (NextIntlClientProvider, getLocale, getTranslations, ...).
+  setRequestLocale(locale);
 
   return (
     <html
