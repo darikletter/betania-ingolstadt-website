@@ -10,17 +10,17 @@ import { Typography } from '../ui/Typography';
 
 export const CallToAction = ({ data }: { data: PageBlocksCta }) => {
   return (
-    <Section background="bg-gradient-to-l from-orange-400/80 to-orange-600/80">
+    <Section background="bg-brand text-brand-foreground">
       <div className=" text-center">
         <Typography>
           <h2
-            className="text-white!"
+            className="text-brand-foreground!"
             data-tina-field={tinaField(data, 'title')}
           >
             {data.title}
           </h2>
           <p
-            className="text-white!"
+            className="text-brand-foreground!"
             data-tina-field={tinaField(data, 'description')}
           >
             {data.description}

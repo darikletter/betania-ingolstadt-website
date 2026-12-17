@@ -12,6 +12,8 @@ import {
   Maybe,
 } from '../../../tina/__generated__/types';
 import { Section } from '../section';
+import { Separator } from '../../ui/separator';
+import { PosterAddress } from '../../brand/poster';
 
 interface FooterProps {
   header?: Maybe<GlobalHeader>;
@@ -59,7 +61,7 @@ export const Footer = async ({
   const t = await getTranslations();
 
   return (
-    <footer className="bg-black text-white">
+    <footer className="bg-footer text-footer-foreground">
       <Section fullWidth className="mx-auto px-4 py-12">
         <div className="grid md:grid-cols-4 gap-8">
           {/* Brand Section */}
@@ -71,26 +73,26 @@ export const Footer = async ({
                 width={40}
                 height={40}
               />
-              <span className="text-lg font-bold">
+              <span className="font-poster text-base">
                 {header?.name || 'Betania Ingolstadt'}
               </span>
             </div>
             {header?.tagline && (
-              <p className="text-gray-400">{header.tagline!}</p>
+              <p className="text-footer-muted">{header.tagline!}</p>
             )}
             {process.env.NEXT_PUBLIC_ENABLE_LOCALE_SWITCHER === 'true' && (
-              <LocaleSwitcher />
+              <LocaleSwitcher className="text-footer-foreground border-footer-border" />
             )}
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-semibold mb-4">{t('Contact.quickLinks')}</h3>
-            <ul className="space-y-2 text-gray-400">
+            <h3 className="mb-4 text-sm font-bold tracking-widest text-primary">{t('Contact.quickLinks')}</h3>
+            <ul className="space-y-2 text-footer-muted">
               {header?.nav?.map((link) => (
                 <li key={link?.href}>
                   <Link
-                    className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden rounded-sm"
+                    className="hover:text-footer-foreground transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden rounded-sm"
                     href={link!.href!}
                   >
                     <span className="text-nowrap">{link?.label}</span>
@@ -102,8 +104,8 @@ export const Footer = async ({
 
           {/* Service Times */}
           <div>
-            <h3 className="font-semibold mb-4">{t('Contact.Services')}</h3>
-            <ul className="space-y-2 text-gray-400">
+            <h3 className="mb-4 text-sm font-bold tracking-widest text-primary">{t('Contact.Services')}</h3>
+            <ul className="space-y-2 text-footer-muted">
               {services?.map((service, index: number) => (
                 <li key={index}>{service?.time}</li>
               ))}
@@ -113,14 +115,14 @@ export const Footer = async ({
           {/* Contact Info */}
           {contact && (
             <div>
-              <h3 className="font-semibold mb-4">{t('Contact.title')}</h3>
-              <ul className="space-y-2 text-gray-400">
+              <h3 className="mb-4 text-sm font-bold tracking-widest text-primary">{t('Contact.title')}</h3>
+              <ul className="space-y-2 text-footer-muted">
                 <>
                   {contact.street && contact.number && contact.ort && (
                     <li>
                       <Link
                         href="https://maps.app.goo.gl/w3A3ZUWggsQTQzJb7"
-                        className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden rounded-sm"
+                        className="hover:text-footer-foreground transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden rounded-sm"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -132,7 +134,7 @@ export const Footer = async ({
                     <li>
                       <Link
                         href={`tel:${contact.phone}`}
-                        className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden rounded-sm"
+                        className="hover:text-footer-foreground transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden rounded-sm"
                       >
                         {contact.phone}
                       </Link>
@@ -142,7 +144,7 @@ export const Footer = async ({
                     <li>
                       <Link
                         href={`mailto:${contact.email}`}
-                        className="hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden rounded-sm"
+                        className="hover:text-footer-foreground transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden rounded-sm"
                       >
                         {contact.email}
                       </Link>
@@ -155,11 +157,12 @@ export const Footer = async ({
         </div>
 
         {/* Bottom Section */}
-        <div className="border-t border-gray-800 mt-8 pt-8">
+        <Separator className="mt-8 bg-footer-border" />
+        <div className="pt-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-center justify-between">
             {/* Logo and Copyright */}
             <div className="flex flex-col md:flex-row  gap-4">
-              <span className="text-gray-400 text-sm">
+              <span className="text-footer-muted text-sm">
                 {t('footer.copyright', {
                   year: new Date().getFullYear(),
                 })}
@@ -172,7 +175,7 @@ export const Footer = async ({
                     <Link
                       key={legal!.href!}
                       href={legal!.href!}
-                      className="text-gray-400 hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden rounded-sm"
+                      className="text-footer-muted hover:text-footer-foreground transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden rounded-sm"
                     >
                       {legal?.label}
                     </Link>
@@ -190,11 +193,11 @@ export const Footer = async ({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={getSocialLabel(link?.url)}
-                  className="text-gray-400 hover:text-white transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden rounded-sm"
+                  className="text-footer-muted hover:text-footer-foreground transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden rounded-sm"
                 >
                   <Icon
                     data={{ ...link!.icon, size: 'small' }}
-                    className="block"
+                    className="block text-current! opacity-100!"
                     decorative
                   />
                 </Link>
@@ -202,6 +205,12 @@ export const Footer = async ({
             </div>
           </div>
         </div>
+        <PosterAddress
+          street={contact?.street}
+          number={contact?.number}
+          ort={contact?.ort}
+          className="mt-10 text-center text-footer-muted"
+        />
       </Section>
     </footer>
   );

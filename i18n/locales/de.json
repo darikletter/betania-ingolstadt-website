@@ -56,5 +56,8 @@
     "copyright": "© {year} Betania Ingolstadt. Alle Rechte vorbehalten.",
     "dataPrivacy": "Datenschutz",
     "imprint": "Impressum"
+  },
+  "ThemeToggle": {
+    "label": "Hell/Dunkel umschalten"
   }
 }

@@ -56,5 +56,8 @@
     "copyright": "© {year} Betania Ingolstadt. All rights reserved.",
     "dataPrivacy": "Privacy Policy",
     "imprint": "Imprint"
+  },
+  "ThemeToggle": {
+    "label": "Toggle light/dark theme"
   }
 }

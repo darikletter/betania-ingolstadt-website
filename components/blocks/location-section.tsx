@@ -93,7 +93,7 @@ export const LocationSection = ({ data }: { data: PageBlocksLocation }) => {
         </div>
         {data.Image && (
           <div
-            className="bg-gray-200 rounded-lg overflow-hidden h-96"
+            className="bg-muted rounded-lg overflow-hidden h-96"
             data-tina-field={tinaField(data, 'Image')}
           >
             <Image

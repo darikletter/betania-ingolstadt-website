@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import LocaleSwitcher from '../../../locale-switcher/locale-switcher';
 import { cn } from '@/lib/utils';
+import { ThemeToggle } from '../../../theme-toggle';
 import { GlobalHeaderNav, Maybe } from '../../../../tina/__generated__/types';
 
 interface HeaderMobileMenuProps {
@@ -65,11 +66,14 @@ export const HeaderMobileMenu = ({ nav }: HeaderMobileMenuProps) => {
             ))}
           </ul>
 
-          {process.env.NEXT_PUBLIC_ENABLE_LOCALE_SWITCHER === 'true' && (
-            <div className="flex items-center justify-between pt-4 border-t">
+          <div className="flex items-center justify-between pt-4 border-t">
+            {process.env.NEXT_PUBLIC_ENABLE_LOCALE_SWITCHER === 'true' ? (
               <LocaleSwitcher />
-            </div>
-          )}
+            ) : (
+              <span />
+            )}
+            <ThemeToggle />
+          </div>
         </div>
       </div>
     </>

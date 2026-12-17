@@ -20,7 +20,7 @@ export const ContactForm = ({ data }: { data: PageBlocksContactForm }) => {
             </div>
             <Typography>
               <h2
-                className="text-primary!"
+                className="text-highlight!"
                 data-tina-field={tinaField(data, 'title')}
               >
                 {data.title}
