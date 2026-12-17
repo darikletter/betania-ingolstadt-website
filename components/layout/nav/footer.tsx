@@ -12,6 +12,8 @@ import {
   Maybe,
 } from '../../../tina/__generated__/types';
 import { Section } from '../section';
+import { Separator } from '../../ui/separator';
+import { PosterAddress } from '../../brand/poster';
 
 interface FooterProps {
   header?: Maybe<GlobalHeader>;
@@ -71,7 +73,7 @@ export const Footer = async ({
                 width={40}
                 height={40}
               />
-              <span className="text-lg font-bold">
+              <span className="font-poster text-base">
                 {header?.name || 'Betania Ingolstadt'}
               </span>
             </div>
@@ -85,7 +87,7 @@ export const Footer = async ({
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-semibold mb-4">{t('Contact.quickLinks')}</h3>
+            <h3 className="mb-4 text-sm font-bold tracking-widest text-primary">{t('Contact.quickLinks')}</h3>
             <ul className="space-y-2 text-footer-muted">
               {header?.nav?.map((link) => (
                 <li key={link?.href}>
@@ -102,7 +104,7 @@ export const Footer = async ({
 
           {/* Service Times */}
           <div>
-            <h3 className="font-semibold mb-4">{t('Contact.Services')}</h3>
+            <h3 className="mb-4 text-sm font-bold tracking-widest text-primary">{t('Contact.Services')}</h3>
             <ul className="space-y-2 text-footer-muted">
               {services?.map((service, index: number) => (
                 <li key={index}>{service?.time}</li>
@@ -113,7 +115,7 @@ export const Footer = async ({
           {/* Contact Info */}
           {contact && (
             <div>
-              <h3 className="font-semibold mb-4">{t('Contact.title')}</h3>
+              <h3 className="mb-4 text-sm font-bold tracking-widest text-primary">{t('Contact.title')}</h3>
               <ul className="space-y-2 text-footer-muted">
                 <>
                   {contact.street && contact.number && contact.ort && (
@@ -155,7 +157,8 @@ export const Footer = async ({
         </div>
 
         {/* Bottom Section */}
-        <div className="border-t border-footer-border mt-8 pt-8">
+        <Separator className="mt-8 bg-footer-border" />
+        <div className="pt-8">
           <div className="flex flex-col gap-4 md:flex-row md:items-center justify-between">
             {/* Logo and Copyright */}
             <div className="flex flex-col md:flex-row  gap-4">
@@ -194,7 +197,7 @@ export const Footer = async ({
                 >
                   <Icon
                     data={{ ...link!.icon, size: 'small' }}
-                    className="block"
+                    className="block text-current! opacity-100!"
                     decorative
                   />
                 </Link>
@@ -202,6 +205,12 @@ export const Footer = async ({
             </div>
           </div>
         </div>
+        <PosterAddress
+          street={contact?.street}
+          number={contact?.number}
+          ort={contact?.ort}
+          className="mt-10 text-center text-footer-muted"
+        />
       </Section>
     </footer>
   );

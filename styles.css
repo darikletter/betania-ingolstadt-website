@@ -5,25 +5,25 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.75 0.183 55.934);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --background: oklch(0.285 0.004 286);
+  --foreground: oklch(0.965 0.005 80);
+  --card: oklch(0.325 0.004 286);
+  --card-foreground: oklch(0.965 0.005 80);
+  --popover: oklch(0.325 0.004 286);
+  --popover-foreground: oklch(0.965 0.005 80);
+  --primary: oklch(0.725 0.168 56);
+  --primary-foreground: oklch(0.33 0 0);
+  --secondary: oklch(0.36 0.004 286);
+  --secondary-foreground: oklch(0.965 0.005 80);
+  --muted: oklch(0.325 0.004 286);
+  --muted-foreground: oklch(0.8 0.006 80);
+  --accent: oklch(0.38 0.005 286);
+  --accent-foreground: oklch(0.965 0.005 80);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: oklch(1 0 0 / 0.14);
+  --input: oklch(1 0 0 / 0.2);
+  --ring: oklch(0.725 0.168 56);
   --chart-1: oklch(0.81 0.1 252);
   --chart-2: oklch(0.62 0.19 260);
   --chart-3: oklch(0.55 0.22 263);
@@ -43,21 +43,22 @@
   --font-serif: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     'Liberation Mono', 'Courier New', monospace;
-  --radius: 0.75rem;
+  --radius: 0rem;
   /* Brand tokens (CTA, page header, footer, accent sections) */
-  --brand: oklch(0.705 0.187 47.6);
-  --brand-foreground: oklch(1 0 0);
+  --brand: oklch(0.725 0.168 56);
+  --brand-foreground: oklch(0.33 0 0);
+  /* Dark scrim over desaturated photos, as on the Instagram posts */
   --brand-overlay: linear-gradient(
-    to right,
-    oklch(0.75 0.183 55.934 / 0.8),
-    oklch(0.646 0.222 41.116 / 0.8)
+    to bottom,
+    oklch(0.2 0.004 286 / 0.55),
+    oklch(0.2 0.004 286 / 0.85)
   );
-  --section-accent: oklch(0.98 0.016 73.684);
-  --section-accent-foreground: var(--foreground);
-  --footer: oklch(0 0 0);
-  --footer-foreground: oklch(1 0 0);
-  --footer-muted: oklch(0.707 0.022 261.325);
-  --footer-border: oklch(0.278 0.033 256.848);
+  --section-accent: oklch(0.245 0.004 286);
+  --section-accent-foreground: oklch(0.965 0.005 80);
+  --footer: oklch(0.22 0.003 286);
+  --footer-foreground: oklch(0.965 0.005 80);
+  --footer-muted: oklch(0.76 0.006 80);
+  --footer-border: oklch(1 0 0 / 0.12);
   --font-heading: var(--font-display), var(--font-sans);
   --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
   --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
@@ -217,6 +218,17 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Subtle film grain over the whole page */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    @apply bg-grain;
+  }
   h1,
   h2,
   h3,
@@ -224,6 +236,16 @@
     font-family: var(--font-heading);
     font-stretch: 125%;
     text-transform: uppercase;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  @media (max-width: 639px) {
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-stretch: 108%;
+    }
   }
 }
 
@@ -231,7 +253,7 @@
 
 /* Enhanced prose typography for consistent styling */
 .prose {
-  @apply prose-neutral dark:prose-invert max-w-none;
+  @apply prose-neutral prose-invert max-w-none;
 
   /* Headings with reduced margins */
   @apply prose-headings:font-heading prose-headings:font-bold prose-headings:uppercase prose-headings:text-foreground prose-headings:tracking-normal;
@@ -277,7 +299,7 @@
   @apply prose-pre:mb-3 prose-pre:mt-3; /* Reduced from default mb-6 mt-6 */
 
   /* Blockquotes with reduced margins */
-  @apply prose-blockquote:border-l-4 prose-blockquote:border-border;
+  @apply prose-blockquote:border-l-4 prose-blockquote:border-primary;
   @apply prose-blockquote:text-muted-foreground prose-blockquote:font-normal;
   @apply prose-blockquote:not-italic;
   @apply prose-blockquote:mb-3 prose-blockquote:mt-3; /* Reduced margins */

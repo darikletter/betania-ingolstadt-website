@@ -19,7 +19,7 @@ export const PageHeader = ({ data }: { data: PageBlocksPageHeader }) => {
           src={data.backgroundImage}
           alt={data.backgroundImageAlt || 'Church background'}
           fill
-          className="object-cover z-0"
+          className="object-cover z-0 grayscale contrast-110"
           priority
           loading="eager"
           sizes="100vw"
@@ -29,10 +29,11 @@ export const PageHeader = ({ data }: { data: PageBlocksPageHeader }) => {
 
       {/* Gradient Overlay */}
       <div className="absolute inset-0 bg-brand-overlay z-10" />
+      <div className="absolute inset-0 bg-grain opacity-25 mix-blend-overlay z-10" />
 
       {/* Content */}
-      <div className="relative z-10 text-center">
-        <Typography>
+      <div className="relative z-10 mx-auto w-fit max-w-3xl bg-brand px-8 py-8 text-left sm:px-12">
+        <Typography className="prose-headings:font-poster">
           <h1
             className="text-brand-foreground!"
             data-tina-field={tinaField(data, 'title')}

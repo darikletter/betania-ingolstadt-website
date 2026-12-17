@@ -101,7 +101,7 @@ export const LocationSection = ({ data }: { data: PageBlocksLocation }) => {
               alt={imageAlt || 'Location map'}
               width={600}
               height={400}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover grayscale transition duration-500 hover:grayscale-0"
             />
           </div>
         )}
