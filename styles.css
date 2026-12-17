@@ -5,25 +5,25 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --background: oklch(0.965 0.003 80);
+  --foreground: oklch(0.33 0 0);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: oklch(0.33 0 0);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.75 0.183 55.934);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.33 0 0);
+  --primary: oklch(0.725 0.168 56);
+  --primary-foreground: oklch(0.33 0 0);
+  --secondary: oklch(0.92 0.003 80);
+  --secondary-foreground: oklch(0.33 0 0);
+  --muted: oklch(0.935 0.003 80);
+  --muted-foreground: oklch(0.47 0 0);
+  --accent: oklch(0.95 0.04 65);
+  --accent-foreground: oklch(0.33 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: oklch(0.87 0.003 80);
+  --input: oklch(0.82 0.003 80);
+  --ring: oklch(0.725 0.168 56);
   --chart-1: oklch(0.81 0.1 252);
   --chart-2: oklch(0.62 0.19 260);
   --chart-3: oklch(0.55 0.22 263);
@@ -43,21 +43,22 @@
   --font-serif: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     'Liberation Mono', 'Courier New', monospace;
-  --radius: 0.75rem;
+  --radius: 0rem;
   /* Brand tokens (CTA, page header, footer, accent sections) */
-  --brand: oklch(0.705 0.187 47.6);
-  --brand-foreground: oklch(1 0 0);
+  --brand: oklch(0.725 0.168 56);
+  --brand-foreground: oklch(0.33 0 0);
+  /* Dark scrim over desaturated photos, as on the Instagram posts */
   --brand-overlay: linear-gradient(
-    to right,
-    oklch(0.75 0.183 55.934 / 0.8),
-    oklch(0.646 0.222 41.116 / 0.8)
+    to bottom,
+    oklch(0.2 0.004 286 / 0.45),
+    oklch(0.2 0.004 286 / 0.8)
   );
-  --section-accent: oklch(0.98 0.016 73.684);
+  --section-accent: oklch(0.94 0.05 65);
   --section-accent-foreground: var(--foreground);
-  --footer: oklch(0 0 0);
-  --footer-foreground: oklch(1 0 0);
-  --footer-muted: oklch(0.707 0.022 261.325);
-  --footer-border: oklch(0.278 0.033 256.848);
+  --footer: oklch(0.3 0.004 286);
+  --footer-foreground: oklch(0.965 0.005 80);
+  --footer-muted: oklch(0.78 0.006 80);
+  --footer-border: oklch(1 0 0 / 0.14);
   --font-heading: var(--font-display), var(--font-sans);
   --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
   --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
@@ -224,6 +225,16 @@
     font-family: var(--font-heading);
     font-stretch: 125%;
     text-transform: uppercase;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  @media (max-width: 639px) {
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-stretch: 108%;
+    }
   }
 }
 
@@ -259,8 +270,8 @@
   @apply prose-li:mb-1; /* Reduced list item spacing */
 
   /* Links */
-  @apply prose-a:text-primary prose-a:no-underline prose-a:font-medium;
-  @apply hover:prose-a:underline prose-a:transition-colors;
+  @apply prose-a:text-foreground prose-a:underline prose-a:decoration-primary prose-a:decoration-2 prose-a:underline-offset-4 prose-a:font-medium;
+  @apply hover:prose-a:decoration-foreground prose-a:transition-colors;
 
   /* Emphasis */
   @apply prose-strong:text-foreground prose-strong:font-semibold;
@@ -277,7 +288,7 @@
   @apply prose-pre:mb-3 prose-pre:mt-3; /* Reduced from default mb-6 mt-6 */
 
   /* Blockquotes with reduced margins */
-  @apply prose-blockquote:border-l-4 prose-blockquote:border-border;
+  @apply prose-blockquote:border-l-4 prose-blockquote:border-primary;
   @apply prose-blockquote:text-muted-foreground prose-blockquote:font-normal;
   @apply prose-blockquote:not-italic;
   @apply prose-blockquote:mb-3 prose-blockquote:mt-3; /* Reduced margins */

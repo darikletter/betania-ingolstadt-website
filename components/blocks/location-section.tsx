@@ -93,7 +93,7 @@ export const LocationSection = ({ data }: { data: PageBlocksLocation }) => {
         </div>
         {data.Image && (
           <div
-            className="bg-muted rounded-lg overflow-hidden h-96"
+            className="bg-muted overflow-hidden h-96 border-l-8 border-primary"
             data-tina-field={tinaField(data, 'Image')}
           >
             <Image
@@ -101,7 +101,7 @@ export const LocationSection = ({ data }: { data: PageBlocksLocation }) => {
               alt={imageAlt || 'Location map'}
               width={600}
               height={400}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover grayscale transition duration-500 hover:grayscale-0"
             />
           </div>
         )}

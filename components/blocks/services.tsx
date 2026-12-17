@@ -6,6 +6,8 @@ import { iconSchema } from '@/tina/fields/icon';
 import { PageBlocksServices } from '@/tina/__generated__/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Clock } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { PosterArrow, PosterSignature } from '../brand/poster';
 import { Typography } from '../ui/Typography';
 import { Icon } from '../icon';
 import { useLayout } from '../layout/layout-context';
@@ -40,40 +42,52 @@ export const Services = ({ data }: { data: PageBlocksServices }) => {
         )}
       >
         {sundayServices.map((service, index) => (
-          <Card key={index}>
+          <Card
+            key={index}
+            className="relative border-0 border-t-8 border-primary shadow-lg"
+          >
+            <PosterArrow className="absolute right-6 top-6 size-8 text-primary" />
             <CardHeader>
               <CardTitle className="flex items-center gap-3">
-                {service?.icon ? (
-                  <Icon data={service.icon} className="w-6 h-6" decorative />
-                ) : (
-                  <Clock className="w-6 h-6" aria-hidden="true" />
-                )}
-                <Typography>
-                  <h3 className="m-0!">{service?.title}</h3>
-                </Typography>
+                <span className="flex size-12 shrink-0 items-center justify-center bg-primary text-primary-foreground">
+                  {service?.icon ? (
+                    <Icon
+                      data={service.icon}
+                      className="size-6 text-current! opacity-100!"
+                      decorative
+                    />
+                  ) : (
+                    <Clock className="size-6" aria-hidden="true" />
+                  )}
+                </span>
+                <h3 className="font-poster pr-10 text-xl sm:text-2xl">
+                  {service?.title}
+                </h3>
               </CardTitle>
-              <p>{service?.time}</p>
+              <Badge className="mt-3 px-3 py-1 text-sm font-semibold">
+                <Clock aria-hidden="true" />
+                {service?.time}
+              </Badge>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground mb-6 leading-relaxed">
                 {service?.description}
               </p>
               {service?.features && service.features.length > 0 && (
-                <ul className="grid sm:grid-cols-2 gap-2">
+                <ul className="flex flex-wrap gap-2">
                   {service.features.map((feature, featureIndex) => (
-                    <li
-                      key={featureIndex}
-                      className="flex items-center gap-2 text-sm text-muted-foreground"
-                    >
-                      <div
-                        className="w-2 h-2 bg-primary rounded-full"
-                        aria-hidden="true"
-                      ></div>
-                      {feature}
+                    <li key={featureIndex}>
+                      <Badge
+                        variant="outline"
+                        className="whitespace-normal border-foreground/40 text-left uppercase tracking-wide"
+                      >
+                        {feature}
+                      </Badge>
                     </li>
                   ))}
                 </ul>
               )}
+              <PosterSignature className="mt-8 text-muted-foreground" />
             </CardContent>
           </Card>
         ))}

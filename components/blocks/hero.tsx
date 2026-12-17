@@ -10,23 +10,37 @@ import {
 import { Icon } from '../icon';
 import { Section, sectionBlockSchemaField } from '../layout/section';
 import { Button } from '../ui/button';
+import { useLayout } from '../layout/layout-context';
+import {
+  PosterAddress,
+  PosterArrow,
+  PosterMark,
+  PosterSignature,
+} from '../brand/poster';
 
 export const Hero = ({ data }: { data: PageBlocksHero }) => {
+  const { globalSettings } = useLayout();
+  const contact = globalSettings?.contact;
+
   return (
     <Section
       fullWidth
       background={data.background!}
       id="home"
-      className="relative h-screen overflow-hidden"
+      className="relative grid min-h-screen pt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]"
     >
-      {data.image && <ImageBlock image={data.image} />}
-      <div className="absolute inset-0 bg-black/40" />
-      <div className="relative z-10 h-full flex items-center justify-center text-center text-white">
-        <div className="max-w-4xl px-4">
+      {/* Orange post panel */}
+      <div className="relative order-2 flex flex-col justify-between gap-12 bg-primary px-6 py-12 text-primary-foreground sm:px-12 lg:order-1 lg:py-16 xl:px-20">
+        <div className="flex items-start justify-between gap-6">
+          <PosterSignature />
+          <PosterMark size={56} />
+        </div>
+
+        <div>
           {data.headline && (
             <h1
               data-tina-field={tinaField(data, 'headline')}
-              className="mt-8 text-balance text-6xl md:text-7xl xl:text-[5.25rem]"
+              className="font-poster hyphens-none [overflow-wrap:normal] text-[min(9.5vw,4.5rem)] lg:text-[min(3.8vw,5rem)]"
             >
               {data.headline}
             </h1>
@@ -35,21 +49,23 @@ export const Hero = ({ data }: { data: PageBlocksHero }) => {
           {data.tagline && (
             <p
               data-tina-field={tinaField(data, 'tagline')}
-              className="mx-auto mt-8 max-w-2xl text-balance text-lg"
+              className="mt-6 text-xl font-semibold uppercase tracking-wide sm:text-2xl"
             >
               {data.tagline}
             </p>
           )}
+        </div>
 
+        <div className="flex flex-wrap items-end justify-between gap-6">
           {data.actions && (
-            <ul className="mt-12 flex flex-col sm:flex-row gap-4 justify-center">
+            <ul className="flex flex-col gap-3 sm:flex-row">
               {data.actions.map((action) => (
                 <li key={action!.label} data-tina-field={tinaField(action)}>
                   <Button
                     asChild
                     size="lg"
-                    variant={action!.type === 'link' ? 'secondary' : 'default'}
-                    className=" px-5 text-base"
+                    variant={action!.type === 'link' ? 'cta-outline' : 'cta'}
+                    className="px-6 text-sm font-semibold uppercase tracking-widest"
                   >
                     <Link href={action!.link!}>
                       {action?.icon && <Icon data={action?.icon} decorative />}
@@ -60,7 +76,25 @@ export const Hero = ({ data }: { data: PageBlocksHero }) => {
               ))}
             </ul>
           )}
+          <PosterArrow />
         </div>
+      </div>
+
+      {/* Black-and-white photo with grain */}
+      <div className="relative order-1 min-h-[45vh] overflow-hidden lg:order-2">
+        {data.image && <ImageBlock image={data.image} />}
+        <div className="absolute inset-0 bg-brand-overlay opacity-60" />
+        <div className="absolute inset-0 bg-grain opacity-30 mix-blend-overlay" />
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-32 -left-32 size-96 rounded-full bg-primary/60 blur-3xl"
+        />
+        <PosterAddress
+          street={contact?.street}
+          number={contact?.number}
+          ort={contact?.ort}
+          className="absolute inset-x-0 bottom-6 px-4 text-center text-white/90"
+        />
       </div>
     </Section>
   );
@@ -75,7 +109,7 @@ const ImageBlock = ({ image }: { image: PageBlocksHeroImage }) => {
         src={image.src}
         alt={image.alt || 'Hero background'}
         fill
-        className="object-cover object-center"
+        className="object-cover object-center grayscale contrast-110"
         priority
         quality={75}
         sizes="100vw"
