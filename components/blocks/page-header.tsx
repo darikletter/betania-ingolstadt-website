@@ -19,7 +19,7 @@ export const PageHeader = ({ data }: { data: PageBlocksPageHeader }) => {
           src={data.backgroundImage}
           alt={data.backgroundImageAlt || 'Church background'}
           fill
-          className="object-cover z-0 grayscale contrast-110"
+          className="object-cover z-0"
           priority
           loading="eager"
           sizes="100vw"

@@ -4,6 +4,7 @@ import Image from 'next/image';
 import LocaleSwitcher from '../../../locale-switcher/locale-switcher';
 import { GlobalHeader } from '../../../../tina/__generated__/types';
 import { HeaderMobileMenu } from './header-mobile-menu';
+import { ThemeToggle } from '../../../theme-toggle';
 
 interface HeaderProps {
   header: GlobalHeader;
@@ -31,6 +32,14 @@ export const Header = ({ header }: HeaderProps) => {
                   alt="Logo"
                   width={40}
                   height={40}
+                  className="hidden dark:block"
+                />
+                <Image
+                  src="/uploads/logos/betania-logo-transparent-schwarz.svg"
+                  alt="Logo"
+                  width={40}
+                  height={40}
+                  className="block dark:hidden"
                 />
                 <span className="hidden sm:inline font-poster text-sm">
                   {header.name || 'Betania'}
@@ -44,7 +53,7 @@ export const Header = ({ header }: HeaderProps) => {
                     <li key={index} className="h-full flex items-center">
                       <Link
                         href={item!.href!}
-                        className="text-muted-foreground hover:text-primary flex duration-150 h-full items-center focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden rounded-sm"
+                        className="text-muted-foreground hover:text-highlight flex duration-150 h-full items-center focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden rounded-sm"
                       >
                         <span>{item!.label}</span>
                       </Link>
@@ -54,12 +63,13 @@ export const Header = ({ header }: HeaderProps) => {
               </div>
             </div>
 
-            {/* Right side: Language Switcher */}
-            {process.env.NEXT_PUBLIC_ENABLE_LOCALE_SWITCHER === 'true' && (
-              <div className="hidden lg:flex items-center gap-4 h-full">
+            {/* Right side: Theme toggle + Language Switcher */}
+            <div className="hidden lg:flex items-center gap-2 h-full">
+              <ThemeToggle />
+              {process.env.NEXT_PUBLIC_ENABLE_LOCALE_SWITCHER === 'true' && (
                 <LocaleSwitcher className="border-none" />
-              </div>
-            )}
+              )}
+            </div>
 
             {/* Mobile menu (client component) */}
             <HeaderMobileMenu nav={header.nav ?? null} />

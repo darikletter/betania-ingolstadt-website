@@ -81,7 +81,7 @@ export const Footer = async ({
               <p className="text-footer-muted">{header.tagline!}</p>
             )}
             {process.env.NEXT_PUBLIC_ENABLE_LOCALE_SWITCHER === 'true' && (
-              <LocaleSwitcher />
+              <LocaleSwitcher className="text-footer-foreground border-footer-border" />
             )}
           </div>
 

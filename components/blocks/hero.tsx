@@ -45,7 +45,7 @@ export const Hero = ({ data }: { data: PageBlocksHero }) => {
           {data.headline && (
             <h1
               data-tina-field={tinaField(data, 'headline')}
-              className="font-poster max-w-[85%] text-balance text-4xl sm:text-5xl md:text-6xl"
+              className="font-poster hyphens-none [overflow-wrap:normal] pr-14 text-[min(7vw,3.5rem)]"
             >
               {data.headline}
             </h1>

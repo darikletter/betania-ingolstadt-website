@@ -56,5 +56,8 @@
     "copyright": "© {year} Betania Ingolstadt. Toate drepturile rezervate.",
     "dataPrivacy": "Confidențialitate",
     "imprint": "Impresii"
+  },
+  "ThemeToggle": {
+    "label": "Comută tema luminoasă/întunecată"
   }
 }
