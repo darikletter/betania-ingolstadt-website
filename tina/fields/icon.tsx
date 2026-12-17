@@ -3,7 +3,9 @@ import React, { ChangeEvent } from 'react';
 import { Button, wrapFieldsWithMeta } from 'tinacms';
 import { BiChevronRight } from 'react-icons/bi';
 import { GoCircleSlash } from 'react-icons/go';
-import { Icon, IconOptions } from '../../components/icon';
+import * as BoxIcons from 'react-icons/bi';
+import type { IconType } from 'react-icons';
+import { IconOptions as BundledIconOptions } from '../../components/icon';
 import {
   Popover,
   PopoverButton,
@@ -11,6 +13,13 @@ import {
   PopoverPanel,
 } from '@headlessui/react';
 import { ColorPickerInput } from './color';
+
+// The picker offers the full Boxicons set. It only runs in the CMS admin, so
+// this doesn't add to the bundle visitors download.
+const IconOptions: Record<string, IconType> = {
+  ...(BoxIcons as unknown as Record<string, IconType>),
+  ...BundledIconOptions,
+};
 
 const parseIconName = (name: string) => {
   const splitName = name.split(/(?=[A-Z])/);
@@ -34,9 +43,7 @@ export const IconPickerInput = wrapFieldsWithMeta(({ input }) => {
     : 'Select Icon';
 
   const InputIcon =
-    input.value && input.value in IconOptions
-      ? IconOptions[input.value as keyof typeof IconOptions]
-      : null;
+    input.value && input.value in IconOptions ? IconOptions[input.value] : null;
 
   return (
     <div className="relative z-1000">
@@ -121,14 +128,10 @@ export const IconPickerInput = wrapFieldsWithMeta(({ input }) => {
                                   close();
                                 }}
                               >
-                                <Icon
-                                  data={{
-                                    name: name,
-                                    size: 'custom',
-                                    color: 'primary',
-                                  }}
-                                  className="w-7 h-auto"
-                                />
+                                {React.createElement(IconOptions[name], {
+                                  className: 'w-7 h-auto text-primary',
+                                  'aria-hidden': true,
+                                })}
                               </button>
                             );
                           })}
