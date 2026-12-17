@@ -63,6 +63,9 @@ const useBoxIcon = (name?: Maybe<string>): IconType | null => {
         name
       ];
       if (active && icon) setLoaded({ name, icon });
+    }).catch(() => {
+      // Chunk failed to load (e.g. offline): render no icon rather than
+      // leaving an unhandled rejection.
     });
     return () => {
       active = false;
