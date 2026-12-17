@@ -15,7 +15,7 @@ export const Section: React.FC<SectionProps> = ({
   ...props
 }) => {
   return (
-    <div className={background || 'bg-default'}>
+    <div className={resolveSectionBackground(background)}>
       <section
         className={cn(
           fullWidth ? '' : 'py-20 mx-auto max-w-5xl px-6',
@@ -29,11 +29,24 @@ export const Section: React.FC<SectionProps> = ({
   );
 };
 
+// Stored option values are kept for backwards compatibility with existing
+// content; they are mapped to theme tokens so the look is defined in styles.css.
+const sectionBackgroundClasses: Record<string, string> = {
+  // Transparent: inherits the page (or parent, e.g. footer) background.
+  'bg-default': '',
+  'bg-white': 'bg-card text-card-foreground',
+  'bg-gray-50': 'bg-muted text-foreground',
+  'bg-orange-50': 'bg-section-accent text-section-accent-foreground',
+};
+
+export const resolveSectionBackground = (background?: string) =>
+  background ? (sectionBackgroundClasses[background] ?? background) : '';
+
 export const tailwindBackgroundOptions = [
   { label: 'Default', value: 'bg-default' },
-  { label: 'White', value: 'bg-white' },
-  { label: 'Gray', value: 'bg-gray-50' },
-  { label: 'Orange', value: 'bg-orange-50' },
+  { label: 'Card', value: 'bg-white' },
+  { label: 'Muted', value: 'bg-gray-50' },
+  { label: 'Accent', value: 'bg-orange-50' },
 ];
 
 export const sectionBlockSchemaField = {

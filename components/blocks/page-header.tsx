@@ -28,20 +28,20 @@ export const PageHeader = ({ data }: { data: PageBlocksPageHeader }) => {
       )}
 
       {/* Gradient Overlay */}
-      <div className="absolute inset-0 bg-linear-to-r from-orange-400/80 to-orange-600/80 z-10" />
+      <div className="absolute inset-0 bg-brand-overlay z-10" />
 
       {/* Content */}
       <div className="relative z-10 text-center">
         <Typography>
           <h1
-            className="text-white!"
+            className="text-brand-foreground!"
             data-tina-field={tinaField(data, 'title')}
           >
             {data.title}
           </h1>
           {data.subtitle && (
             <p
-              className="text-white!"
+              className="text-brand-foreground!"
               data-tina-field={tinaField(data, 'subtitle')}
             >
               {data.subtitle}
@@ -82,7 +82,7 @@ export const pageHeaderBlockSchema: Template = {
       type: 'image',
       label: 'Background Image',
       name: 'backgroundImage',
-      description: 'Background image with orange gradient overlay',
+      description: 'Background image with brand colour overlay',
     },
     {
       type: 'string',

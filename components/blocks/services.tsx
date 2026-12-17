@@ -23,8 +23,6 @@ export const Services = ({ data }: { data: PageBlocksServices }) => {
     (service) => service?.type === 'service',
   );
 
-  console.log(sundayServices.length);
-
   return (
     <Section background={data.background!}>
       <Typography className="text-center">
@@ -68,7 +66,7 @@ export const Services = ({ data }: { data: PageBlocksServices }) => {
                       className="flex items-center gap-2 text-sm text-muted-foreground"
                     >
                       <div
-                        className="w-2 h-2 bg-black rounded-full"
+                        className="w-2 h-2 bg-primary rounded-full"
                         aria-hidden="true"
                       ></div>
                       {feature}
