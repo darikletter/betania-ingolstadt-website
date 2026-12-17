@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.9.0](https://github.com/darikletter/betania-ingolstadt-website/compare/v1.8.0...v1.9.0) (2026-12-17)
+
+
+### Features
+
+* **theme:** Instagram-Stil mit dunklem Design und Hell/Dunkel-Umschalter ([#450](https://github.com/darikletter/betania-ingolstadt-website/issues/450)) ([d23f432](https://github.com/darikletter/betania-ingolstadt-website/commit/d23f4326913f83031d6a811fe3e35f3b393b116d))
+
+
+### Performance Improvements
+
+* stop shipping the TinaCMS editor and all Boxicons to visitors; a11y fixes ([#453](https://github.com/darikletter/betania-ingolstadt-website/issues/453)) ([c9b768e](https://github.com/darikletter/betania-ingolstadt-website/commit/c9b768e5e34eeae86dde6f2b4819a0888f09f47a))
+
 ## [1.8.0](https://github.com/daribock/betania-ingolstadt-website/compare/v1.7.0...v1.8.0) (2026-11-10)
 
 
