@@ -29,8 +29,10 @@ export const Section: React.FC<SectionProps> = ({
   );
 };
 
-// Stored option values are kept for backwards compatibility with existing
-// content; they are mapped to theme tokens so the look is defined in styles.css.
+// Stored option values (and their labels, which are part of the Tina schema
+// checked against Tina Cloud in CI) are kept for backwards compatibility with
+// existing content; they are mapped to theme tokens so the look is defined in
+// styles.css.
 const sectionBackgroundClasses: Record<string, string> = {
   // Transparent: inherits the page (or parent, e.g. footer) background.
   'bg-default': '',
@@ -44,9 +46,9 @@ export const resolveSectionBackground = (background?: string) =>
 
 export const tailwindBackgroundOptions = [
   { label: 'Default', value: 'bg-default' },
-  { label: 'Card', value: 'bg-white' },
-  { label: 'Muted', value: 'bg-gray-50' },
-  { label: 'Accent', value: 'bg-orange-50' },
+  { label: 'White', value: 'bg-white' },
+  { label: 'Gray', value: 'bg-gray-50' },
+  { label: 'Orange', value: 'bg-orange-50' },
 ];
 
 export const sectionBlockSchemaField = {

@@ -83,7 +83,7 @@ export const pageHeaderBlockSchema: Template = {
       type: 'image',
       label: 'Background Image',
       name: 'backgroundImage',
-      description: 'Background image with brand colour overlay',
+      description: 'Background image with orange gradient overlay',
     },
     {
       type: 'string',
