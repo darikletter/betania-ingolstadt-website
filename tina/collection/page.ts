@@ -1,13 +1,13 @@
 import type { Collection } from 'tinacms';
 import { seoFieldSchema } from '@/tina/fields/seo';
-import { heroBlockSchema } from '@/components/blocks/hero';
-import { contentBlockSchema } from '@/components/blocks/content';
-import { eventsBlockSchema } from '@/components/blocks/events';
-import { servicesBlockSchema } from '@/components/blocks/services';
-import { ctaBlockSchema } from '@/components/blocks/call-to-action';
-import { pageHeaderBlockSchema } from '@/components/blocks/page-header';
-import { locationSectionBlockSchema } from '@/components/blocks/location-section';
-import { contactFormBlockSchema } from '@/components/blocks/contact-form';
+import { heroBlockSchema } from '../blocks/hero';
+import { contentBlockSchema } from '../blocks/content';
+import { eventsBlockSchema } from '../blocks/events';
+import { servicesBlockSchema } from '../blocks/services';
+import { ctaBlockSchema } from '../blocks/call-to-action';
+import { pageHeaderBlockSchema } from '../blocks/page-header';
+import { locationSectionBlockSchema } from '../blocks/location-section';
+import { contactFormBlockSchema } from '../blocks/contact-form';
 
 const Page: Collection = {
   label: 'Pages',

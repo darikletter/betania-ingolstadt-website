@@ -1,4 +1,3 @@
-import type { Template } from 'tinacms';
 import { PageBlocksLocation } from '@/tina/__generated__/types';
 import Image from 'next/image';
 import { Mail, MapPin, Phone } from 'lucide-react';
@@ -6,7 +5,7 @@ import { useLayout } from '../layout/layout-context';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 import { tinaField } from 'tinacms/dist/react';
-import { Section, sectionBlockSchemaField } from '../layout/section';
+import { Section } from '../layout/section';
 import { Typography } from '../ui/Typography';
 
 export const LocationSection = ({ data }: { data: PageBlocksLocation }) => {
@@ -37,12 +36,12 @@ export const LocationSection = ({ data }: { data: PageBlocksLocation }) => {
                       href="https://maps.app.goo.gl/w3A3ZUWggsQTQzJb7"
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${contactT('Address')} (opens in a new tab)`}
                       className="focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden rounded-sm"
                     >
                       {contact.street} {contact.number}
                       <br />
                       {contact.ort}
+                      <span className="sr-only"> (opens in a new tab)</span>
                     </Link>
                   </div>
                 </Typography>
@@ -108,54 +107,4 @@ export const LocationSection = ({ data }: { data: PageBlocksLocation }) => {
       </div>
     </Section>
   );
-};
-
-export const locationSectionBlockSchema: Template = {
-  name: 'location',
-  label: 'Location',
-  ui: {
-    defaultItem: {
-      title: 'Besuchen Sie uns',
-    },
-  },
-  fields: [
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    sectionBlockSchemaField as any,
-    {
-      type: 'string',
-      label: 'Title',
-      name: 'title',
-    },
-    {
-      name: 'Image',
-      label: 'Image Source',
-      type: 'image',
-    },
-    {
-      name: 'imageAlt',
-      label: 'Image Alt Text',
-      type: 'string',
-      description:
-        'Describe this image for screen readers. If the image is decorative, leave this empty.',
-      ui: {
-        validate: (value: string, data: { Image?: string }) => {
-          if (!data?.Image) {
-            return undefined;
-          }
-
-          const trimmed = value?.trim() || '';
-          if (!trimmed) {
-            return 'Provide alt text when an image is set.';
-          }
-
-          const generic = /^(map|image|photo|picture|location map)$/i;
-          if (generic.test(trimmed)) {
-            return 'Use descriptive alt text instead of generic terms.';
-          }
-
-          return undefined;
-        },
-      },
-    },
-  ],
 };

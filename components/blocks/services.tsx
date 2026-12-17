@@ -1,8 +1,5 @@
-import type { Template } from 'tinacms';
 import { tinaField } from 'tinacms/dist/react';
 import { Section } from '../layout/section';
-import { sectionBlockSchemaField } from '../layout/section';
-import { iconSchema } from '@/tina/fields/icon';
 import { PageBlocksServices } from '@/tina/__generated__/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Clock } from 'lucide-react';
@@ -67,7 +64,7 @@ export const Services = ({ data }: { data: PageBlocksServices }) => {
               </p>
             </CardHeader>
             <CardContent>
-              <p className="text-primary-foreground/90 mb-6 leading-relaxed">
+              <p className="text-primary-foreground mb-6 leading-relaxed">
                 {service?.description}
               </p>
               {service?.features && service.features.length > 0 && (
@@ -91,90 +88,4 @@ export const Services = ({ data }: { data: PageBlocksServices }) => {
       </div>
     </Section>
   );
-};
-
-const serviceTypes = [
-  { label: 'Service', value: 'service' },
-  { label: 'Prayer Meeting', value: 'prayer' },
-];
-
-export const servicesSchema = {
-  type: 'object',
-  label: 'Services',
-  name: 'services',
-  list: true,
-  ui: {
-    defaultItem: {
-      title: 'Gottesdienst',
-      time: 'Sonntag 10:00 Uhr',
-      description: 'Beschreibung des Gottesdienstes',
-      type: 'service',
-      features: ['Feature 1', 'Feature 2'],
-      icon: {
-        name: 'BiClock',
-        color: 'orange',
-      },
-    },
-  },
-  fields: [
-    {
-      type: 'string',
-      label: 'Title',
-      name: 'title',
-    },
-    {
-      type: 'string',
-      label: 'Service Type',
-      name: 'type',
-      options: serviceTypes,
-    },
-    {
-      type: 'string',
-      label: 'Time',
-      name: 'time',
-    },
-    {
-      type: 'string',
-      label: 'Description',
-      name: 'description',
-      ui: {
-        component: 'textarea',
-      },
-    },
-    {
-      type: 'string',
-      label: 'Features',
-      name: 'features',
-      list: true,
-    },
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    iconSchema as any,
-  ],
-};
-
-// Services are stored in globals
-export const servicesBlockSchema: Template = {
-  name: 'services',
-  label: 'Services',
-  ui: {
-    defaultItem: {
-      title: 'Unsere Gottesdienste',
-      description:
-        'Kommen Sie und erleben Sie Gottes Gegenwart in unseren Gottesdiensten. Jeder ist herzlich willkommen!',
-    },
-  },
-  fields: [
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    sectionBlockSchemaField as any,
-    {
-      type: 'string',
-      label: 'Title',
-      name: 'title',
-    },
-    {
-      type: 'string',
-      label: 'Description',
-      name: 'description',
-    },
-  ],
 };

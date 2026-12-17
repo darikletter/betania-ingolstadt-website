@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import type { Collection } from 'tinacms';
-import { servicesSchema } from '@/components/blocks/services';
+import { servicesSchema } from '../blocks/services';
 
 const Global: Collection = {
   label: 'Global',

@@ -1,6 +1,14 @@
 'use client';
 
-import * as BoxIcons from 'react-icons/bi';
+import {
+  BiChevronRight,
+  BiChurch,
+  BiLogoFacebookCircle,
+  BiLogoInstagram,
+  BiMailSend,
+  BiMap,
+  BiTime,
+} from 'react-icons/bi';
 import {
   FaFacebookF,
   FaGithub,
@@ -9,19 +17,59 @@ import {
   FaYoutube,
 } from 'react-icons/fa6';
 import { AiFillInstagram } from 'react-icons/ai';
+import type { IconType } from 'react-icons';
 import React from 'react';
 import { useLayout } from './layout/layout-context';
 import { Maybe } from '@/tina/__generated__/types';
 import { cn } from '@/lib/utils';
 
-export const IconOptions = {
-  ...BoxIcons,
+// Icons bundled with the page. Keep this list to the icons the content uses:
+// importing the whole Boxicons set (`import * as`) adds ~775 KB of JavaScript
+// to every page. Any other Boxicons name picked in the CMS still works — it is
+// loaded on demand by `useBoxIcon` below.
+export const IconOptions: Record<string, IconType> = {
+  BiChevronRight,
+  BiChurch,
+  BiLogoFacebookCircle,
+  BiLogoInstagram,
+  BiMailSend,
+  BiMap,
+  BiTime,
   FaFacebookF,
   FaGithub,
   FaLinkedin,
   FaXTwitter,
   FaYoutube,
   AiFillInstagram,
+};
+
+const isBoxIconName = (name: string) => /^Bi[A-Z]/.test(name);
+
+// Loads a Boxicons icon that isn't in IconOptions, only in the browser and
+// only when one is actually used.
+const useBoxIcon = (name?: Maybe<string>): IconType | null => {
+  const [loaded, setLoaded] = React.useState<{
+    name: string;
+    icon: IconType;
+  } | null>(null);
+  const needsLoad =
+    typeof name === 'string' && !(name in IconOptions) && isBoxIconName(name);
+
+  React.useEffect(() => {
+    if (!needsLoad) return;
+    let active = true;
+    import('react-icons/bi').then((icons) => {
+      const icon = (icons as unknown as Record<string, IconType | undefined>)[
+        name
+      ];
+      if (active && icon) setLoaded({ name, icon });
+    });
+    return () => {
+      active = false;
+    };
+  }, [name, needsLoad]);
+
+  return needsLoad && loaded?.name === name ? loaded.icon : null;
 };
 
 // TODO: Define types inside of the backend (tina folder)
@@ -83,11 +131,9 @@ interface IconProps {
 }
 
 // Helper functions for safe value extraction
-const getValidIconName = (
-  name?: Maybe<string>
-): keyof typeof IconOptions | null => {
+const getBundledIcon = (name?: Maybe<string>): IconType | null => {
   if (!name || typeof name !== 'string') return null;
-  return name in IconOptions ? (name as keyof typeof IconOptions) : null;
+  return IconOptions[name] ?? null;
 };
 
 const getValidIconColor = (color?: Maybe<string>): IconColor => {
@@ -117,6 +163,7 @@ export const Icon = ({
   ariaLabel,
 }: IconProps) => {
   const { theme } = useLayout();
+  const lazyIcon = useBoxIcon(data?.name);
 
   // Early return if no data provided
   if (!data) {
@@ -124,16 +171,15 @@ export const Icon = ({
   }
 
   // Extract and validate all values with safe defaults
-  const iconName = getValidIconName(data.name);
+  const IconSVG = getBundledIcon(data.name) ?? lazyIcon;
   const iconColor = getValidIconColor(data.color);
   const iconSize = getValidIconSize(data.size);
 
-  // Return null if icon name is invalid
-  if (!iconName) {
+  // Return null if the icon name is invalid (or still loading)
+  if (!IconSVG) {
     return null;
   }
 
-  const IconSVG = IconOptions[iconName];
   const iconSizeClasses = iconSizeClass[iconSize];
   const resolvedDecorative =
     decorative ?? (typeof data.decorative === 'boolean' ? data.decorative : true);
@@ -154,13 +200,13 @@ export const Icon = ({
     ? { 'aria-hidden': true, focusable: false }
     : { role: 'img', 'aria-label': resolvedAriaLabel || undefined };
 
-  return (
-    <IconSVG
-      {...tinaProps}
-      {...a11yProps}
-      className={cn(
-        `${iconSizeClasses} ${iconColorClass[finalColor]} ${className}`
-      )}
-    />
-  );
+  // IconSVG comes from a static lookup (or the lazily loaded Boxicons
+  // module), not a component created during render.
+  return React.createElement(IconSVG, {
+    ...tinaProps,
+    ...a11yProps,
+    className: cn(
+      `${iconSizeClasses} ${iconColorClass[finalColor]} ${className}`
+    ),
+  });
 };
