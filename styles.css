@@ -58,7 +58,7 @@
   --footer-foreground: oklch(1 0 0);
   --footer-muted: oklch(0.707 0.022 261.325);
   --footer-border: oklch(0.278 0.033 256.848);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-display), var(--font-sans);
   --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
   --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
   --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.1),
@@ -195,6 +195,21 @@
   background-image: var(--brand-overlay);
 }
 
+/* Film grain used on the Instagram post backgrounds */
+@utility bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Expanded, bold, uppercase display type (Instagram post headlines) */
+@utility font-poster {
+  font-family: var(--font-heading);
+  font-stretch: 125%;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -207,6 +222,8 @@
   h3,
   h4 {
     font-family: var(--font-heading);
+    font-stretch: 125%;
+    text-transform: uppercase;
   }
 }
 
@@ -217,7 +234,7 @@
   @apply prose-neutral dark:prose-invert max-w-none;
 
   /* Headings with reduced margins */
-  @apply prose-headings:font-heading prose-headings:font-semibold prose-headings:text-foreground prose-headings:tracking-tight;
+  @apply prose-headings:font-heading prose-headings:font-bold prose-headings:uppercase prose-headings:text-foreground prose-headings:tracking-normal;
   @apply prose-headings:mb-3 prose-headings:mt-6; /* Reduced from default mb-4 mt-8 */
   @apply prose-h1:text-4xl prose-h1:lg:text-5xl prose-h1:font-medium;
   @apply prose-h1:mb-4 prose-h1:mt-0; /* Even less margin for h1 */

@@ -48,7 +48,8 @@ const iconColorClass: Record<IconColor, string> = {
   red: 'text-red-400',
   pink: 'text-pink-400',
   purple: 'text-purple-400',
-  orange: 'text-orange-400',
+  // 'orange' is the brand colour; it follows the theme's primary token.
+  orange: 'text-primary',
   yellow: 'text-yellow-400',
   black: 'text-black opacity-80',
   white: 'text-white opacity-80',
