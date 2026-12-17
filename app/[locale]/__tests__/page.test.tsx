@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import { notFound } from 'next/navigation';
 import client from '@/tina/__generated__/client';
 import { routing } from '@/i18n/routing';
+import { setRequestLocale } from 'next-intl/server';
 import Home, { generateMetadata, generateStaticParams } from '../page';
 import {
   createPageQueryResult,
@@ -20,6 +21,10 @@ vi.mock('@/tina/__generated__/client', () => ({
 
 vi.mock('@/components/layout/layout', () => ({
   default: ({ children }: { children: React.ReactNode }) => children,
+}));
+
+vi.mock('next-intl/server', () => ({
+  setRequestLocale: vi.fn(),
 }));
 
 vi.mock('next/navigation', () => ({
@@ -55,6 +60,7 @@ describe('Home page ([locale]/page.tsx)', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: 'About Us' }),
     ).toBeInTheDocument();
+    expect(setRequestLocale).toHaveBeenCalledWith('de');
   });
 
   it('calls notFound when the page query fails', async () => {

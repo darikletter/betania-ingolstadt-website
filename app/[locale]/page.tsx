@@ -5,6 +5,7 @@ import Layout from '@/components/layout/layout';
 import ClientPage from './[...urlSegments]/client-page';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
+import { setRequestLocale } from 'next-intl/server';
 import type { SeoField } from '@/lib/types/seo';
 
 export const revalidate = 3600;
@@ -79,6 +80,10 @@ export default async function Home({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+
+  // Enable static rendering: without this, next-intl falls back to reading
+  // request headers, which forces the page into dynamic rendering.
+  setRequestLocale(locale);
 
   let data;
 
