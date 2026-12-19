@@ -1,5 +1,23 @@
 # Changelog
 
+## [2.0.0](https://github.com/darikletter/betania-ingolstadt-website/compare/v1.8.0...v2.0.0) (2026-12-19)
+
+
+### ⚠ BREAKING CHANGES
+
+* complete visual redesign of the website (new dark design with light/dark toggle). Releases this as v2.0.0.
+
+### Features
+
+* redesign the website in an Instagram-style dark theme ([0024e00](https://github.com/darikletter/betania-ingolstadt-website/commit/0024e00368dd915aaa0948c0913f658cb22af2d6))
+* **theme:** Instagram-Stil mit dunklem Design und Hell/Dunkel-Umschalter ([#450](https://github.com/darikletter/betania-ingolstadt-website/issues/450)) ([d23f432](https://github.com/darikletter/betania-ingolstadt-website/commit/d23f4326913f83031d6a811fe3e35f3b393b116d))
+
+
+### Performance Improvements
+
+* **i18n:** enable static rendering of the home page ([#452](https://github.com/darikletter/betania-ingolstadt-website/issues/452)) ([1c1df7e](https://github.com/darikletter/betania-ingolstadt-website/commit/1c1df7e1513d466c0474963dee438f1289a0a4a4))
+* stop shipping the TinaCMS editor and all Boxicons to visitors; a11y fixes ([#453](https://github.com/darikletter/betania-ingolstadt-website/issues/453)) ([c9b768e](https://github.com/darikletter/betania-ingolstadt-website/commit/c9b768e5e34eeae86dde6f2b4819a0888f09f47a))
+
 ## [1.8.0](https://github.com/daribock/betania-ingolstadt-website/compare/v1.7.0...v1.8.0) (2026-11-10)
 
 
